@@ -1,5 +1,5 @@
 schema_version: 1
-updated_at: 2026-10-27T18:00:00+08:00
+updated_at: 2026-11-04T02:40:00+08:00
 phase: first_pass
 current_task_id: ALG-016
 last_completed_task_id: ALG-015
@@ -27,6 +27,7 @@ coverage:
   current: [bfs]
   upcoming: [dfs, bst, heap, trie, graph, backtracking, greedy, dynamic-programming]
 notes:
+  - ALG-016 安排在 2026-11-08 10:00，作为广东事业编优先月中的算法保温任务。
   - “完成第一轮”仅表示已有实现和提交，不自动等同于掌握。
   - ALG-016 完成后依据测试、代码和口述证据生成下一任务。
 

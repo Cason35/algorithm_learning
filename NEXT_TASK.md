@@ -6,7 +6,7 @@ title: Day 16 BFS：从队列含义到最短路
 status: active
 type: new_lesson
 estimated_minutes: 70
-scheduled_at: "2026-10-29T21:30:00+08:00"
+scheduled_at: "2026-11-08T10:00:00+08:00"
 skills: [bfs, queue, tree-level-order, shortest-path, complexity-analysis]
 roadmap_ref: README.md#35-天路线图
 generated_from: [ALG-015]
