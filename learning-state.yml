@@ -1,22 +1,27 @@
 schema_version: 1
-updated_at: 2026-11-04T02:40:00+08:00
+updated_at: 2026-11-11T16:45:00+08:00
 phase: first_pass
-current_task_id: ALG-016
-last_completed_task_id: ALG-015
+current_task_id: ALG-017
+last_completed_task_id: ALG-016
 weekly_budget_minutes: 90
 roadmap_position:
-  completed_through: day15
-  current: day16-bfs
-  next: day17-dfs
+  completed_through: day16
+  current: day17-dfs
+  next: day18-bst
 mastery:
   day01_to_day15:
     value: practiced
     evidence: 已有对应课程、作业与提交历史；尚需间隔复习验证长期掌握
   bfs:
+    value: practiced
+    evidence: reviews/ALG-016.md；四个实现通过 12/12 测试和额外边界检查，单次代码证据尚不等同于长期掌握
+  dfs_path_tracking:
     value: not_yet_demonstrated
-    evidence: day16/work.js 当前保留 TODO，基线为 0/12
+    evidence: day17/work.js 为新任务 TODO，基线 0/12
 weaknesses: []
-reviews_due: []
+reviews_due:
+  - topic: BFS 层序遍历与无权网格最短路
+    due_at: 2026-11-29
 coverage:
   completed:
     - complexity-hash
@@ -24,10 +29,11 @@ coverage:
     - two-pointers-sliding-window-prefix-sum
     - stack-queue-linked-list-binary-search-sort-recursion
     - tree-basics
-  current: [bfs]
-  upcoming: [dfs, bst, heap, trie, graph, backtracking, greedy, dynamic-programming]
+    - bfs
+  current: [dfs]
+  upcoming: [bst, heap, trie, graph, backtracking, greedy, dynamic-programming]
 notes:
-  - ALG-016 安排在 2026-11-08 10:00，作为广东事业编优先月中的算法保温任务。
-  - “完成第一轮”仅表示已有实现和提交，不自动等同于掌握。
-  - ALG-016 完成后依据测试、代码和口述证据生成下一任务。
+  - ALG-016 已于 2026-11-11 依据 work.js 与本地测试完成批改；算法课不再使用 worksheet 或网页作答。
+  - ALG-017 安排在 2026-11-15 10:00，延续每周日 70 分钟的算法保温节奏。
+  - “完成第一轮”仅表示已有实现和测试证据，不自动等同于长期掌握。
 

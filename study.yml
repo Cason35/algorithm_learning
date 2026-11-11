@@ -14,24 +14,19 @@ paths:
     - day*/class_schedule.md
   submissions:
     - day*/work.js
-    - day*/worksheet.md
   reviews:
     - reviews/
   current_task: NEXT_TASK.md
   progress: PROGRESS.md
   state: learning-state.yml
-  platform_submissions:
-    - evidence/submissions/
   resources:
     - resources/catalog.yml
   roadmap: README.md
 capabilities:
   - content.read
-  - answer.inline
   - review.read
   - progress.track
   - rag.search
-  - code.edit
   - visualizer.sorting
   - visualizer.graph
 schedule:
@@ -49,7 +44,7 @@ content_policy:
 evidence_policy:
   completion_is_not_mastery: true
   requirements:
-    - explanation
+    - implementation
     - tests
 tags:
   - migrated-v1

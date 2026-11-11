@@ -17,12 +17,11 @@ id: fc13bc37c8ef59f4ac865d9d3dc74355
 
 - `class_schedule.md`：当天学习课程、原理讲解、生活例子、举一反三。
 - `work.js`：当天作业，你完成后运行自测；每个作业函数会带力扣风格的 `@param` / `@return` 注释，先说明输入输出契约。
-- `worksheet.md`：讲题说明、测试结果、实际用时和仍不确定的问题；已有该文件的 Day 需要一起提交。
-- `reviews/ALG-xxx.md`：基于代码、测试与讲题证据生成的独立批改和学习总结，不把学习者作答混进课程正文。
+- `reviews/ALG-xxx.md`：基于代码与本地测试生成的独立批改和学习总结，不把批改混进课程正文。
 
-完整闭环是：`class_schedule.md` 课程 → `work.js` 与 `worksheet.md` 作业证据 → `reviews/` 批改总结 → 更新 `PROGRESS.md`、`learning-state.yml` 与 `NEXT_TASK.md`。测试通过只是完成条件之一，不自动等于长期掌握。
+完整闭环是：网站查看 `class_schedule.md` 与当前任务 → 在本仓库完成 `work.js` → 本地运行对应的 `npm run dayN` → 通知教练批改 → 保存 `reviews/` 并更新 `PROGRESS.md`、`learning-state.yml` 与 `NEXT_TASK.md`。单次作业通过不自动等于长期掌握。
 
-在学习网站的算法科目中，可以读取和保存当前 Day 的 `work.js`；网站只负责安全写回代码，不会在服务器执行。保存后仍需在可信的本地环境运行对应的 `npm run dayN`，并把结果记录到作答单。
+学习网站只负责课程展示和任务安排，不提供算法作业编辑、提交或执行。`work.js` 始终在本地学习仓库中完成，测试也只在可信的本地环境运行。
 
 ## 35 天路线图
 
@@ -85,6 +84,7 @@ npm run day13
 npm run day14
 npm run day15
 npm run day16
+npm run day17
 ```
 
 或者直接：
@@ -106,6 +106,7 @@ node day13/work.js
 node day14/work.js
 node day15/work.js
 node day16/work.js
+node day17/work.js
 ```
 
 第一次运行通常会失败，因为函数里留了 TODO。你完成实现后再运行，全部通过后告诉我：

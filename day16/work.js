@@ -34,8 +34,35 @@ class TreeNode {
  * 目标复杂度：时间 O(n)，空间 O(n)
  */
 function levelOrder(root) {
-  // TODO: 用队列进行 BFS；每层开始前固定本层节点数量
-  return undefined;
+  if (root === null) {
+    return [];
+  }
+
+  const result = [];
+  const queue = [root];
+  let head = 0;
+
+  while (head < queue.length) {
+    const levelSize = queue.length - head;
+    const level = [];
+
+    for (let i = 0; i < levelSize; i += 1) {
+      const node = queue[head];
+      head += 1;
+      level.push(node.value);
+
+      if (node.left !== null) {
+        queue.push(node.left);
+      }
+      if (node.right !== null) {
+        queue.push(node.right);
+      }
+    }
+
+    result.push(level);
+  }
+
+  return result;
 }
 
 /**
@@ -63,8 +90,35 @@ function levelOrder(root) {
  * 目标复杂度：时间 O(n)，空间 O(n)
  */
 function rightSideView(root) {
-  // TODO: 层序遍历，并记录每层最后一个节点
-  return undefined;
+  if (root === null) {
+    return [];
+  }
+
+  const result = [];
+  const queue = [root];
+  let head = 0;
+
+  while (head < queue.length) {
+    const levelSize = queue.length - head;
+
+    for (let i = 0; i < levelSize; i += 1) {
+      const node = queue[head];
+      head += 1;
+
+      if (i === levelSize - 1) {
+        result.push(node.value);
+      }
+
+      if (node.left !== null) {
+        queue.push(node.left);
+      }
+      if (node.right !== null) {
+        queue.push(node.right);
+      }
+    }
+  }
+
+  return result;
 }
 
 /**
@@ -93,8 +147,37 @@ function rightSideView(root) {
  * 目标复杂度：时间 O(n)，空间 O(n)
  */
 function minDepth(root) {
-  // TODO: 按层 BFS，第一次遇到叶子节点时返回当前深度
-  return undefined;
+  if (root === null) {
+    return 0;
+  }
+
+  const queue = [root];
+  let head = 0;
+  let depth = 1;
+
+  while (head < queue.length) {
+    const levelSize = queue.length - head;
+
+    for (let i = 0; i < levelSize; i += 1) {
+      const node = queue[head];
+      head += 1;
+
+      if (node.left === null && node.right === null) {
+        return depth;
+      }
+
+      if (node.left !== null) {
+        queue.push(node.left);
+      }
+      if (node.right !== null) {
+        queue.push(node.right);
+      }
+    }
+
+    depth += 1;
+  }
+
+  return depth;
 }
 
 /**
@@ -124,8 +207,54 @@ function minDepth(root) {
  * 目标复杂度：时间 O(rows * columns)，空间 O(rows * columns)
  */
 function shortestPathInGrid(grid) {
-  // TODO: 使用 BFS；邻居入队时立即标记 visited，避免同一格重复入队
-  return undefined;
+  const rows = grid.length;
+  const columns = grid[0].length;
+
+  if (grid[0][0] === 1 || grid[rows - 1][columns - 1] === 1) {
+    return -1;
+  }
+
+  const visited = Array.from({ length: rows }, () => Array(columns).fill(false));
+  const queue = [[0, 0, 0]];
+  let head = 0;
+  visited[0][0] = true;
+
+  const directions = [
+    [-1, 0],
+    [1, 0],
+    [0, -1],
+    [0, 1],
+  ];
+
+  while (head < queue.length) {
+    const [row, column, steps] = queue[head];
+    head += 1;
+
+    if (row === rows - 1 && column === columns - 1) {
+      return steps;
+    }
+
+    for (const [rowOffset, columnOffset] of directions) {
+      const nextRow = row + rowOffset;
+      const nextColumn = column + columnOffset;
+
+      if (
+        nextRow < 0 ||
+        nextRow >= rows ||
+        nextColumn < 0 ||
+        nextColumn >= columns ||
+        visited[nextRow][nextColumn] ||
+        grid[nextRow][nextColumn] === 1
+      ) {
+        continue;
+      }
+
+      visited[nextRow][nextColumn] = true;
+      queue.push([nextRow, nextColumn, steps + 1]);
+    }
+  }
+
+  return -1;
 }
 
 /**
