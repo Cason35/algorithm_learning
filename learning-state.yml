@@ -1,13 +1,13 @@
 schema_version: 1
-updated_at: 2026-11-11T16:45:00+08:00
+updated_at: 2026-12-10T18:00:00+08:00
 phase: first_pass
-current_task_id: ALG-017
-last_completed_task_id: ALG-016
+current_task_id: ALG-018
+last_completed_task_id: ALG-017
 weekly_budget_minutes: 90
 roadmap_position:
-  completed_through: day16
-  current: day17-dfs
-  next: day18-bst
+  completed_through: day17
+  current: day18-bst
+  next: day19-heap
 mastery:
   day01_to_day15:
     value: practiced
@@ -16,24 +16,22 @@ mastery:
     value: practiced
     evidence: reviews/ALG-016.md；四个实现通过 12/12 测试和额外边界检查，单次代码证据尚不等同于长期掌握
   dfs_path_tracking:
+    value: practiced
+    evidence: reviews/ALG-017.md；四个实现通过 12/12 测试、负数与 30×30 网格额外检查，且未修改输入
+  binary_search_tree:
     value: not_yet_demonstrated
-    evidence: day17/work.js 为新任务 TODO，基线 0/12
+    evidence: day18/work.js 为新任务 TODO
 weaknesses: []
 reviews_due:
   - topic: BFS 层序遍历与无权网格最短路
     due_at: 2026-11-29
 coverage:
-  completed:
-    - complexity-hash
-    - array-string
-    - two-pointers-sliding-window-prefix-sum
-    - stack-queue-linked-list-binary-search-sort-recursion
-    - tree-basics
-    - bfs
-  current: [dfs]
-  upcoming: [bst, heap, trie, graph, backtracking, greedy, dynamic-programming]
+  completed: [complexity-hash, array-string, two-pointers-sliding-window-prefix-sum, stack-queue-linked-list-binary-search-sort-recursion, tree-basics, bfs, dfs]
+  current: [bst]
+  upcoming: [heap, trie, graph, backtracking, greedy, dynamic-programming]
 notes:
   - ALG-016 已于 2026-11-11 依据 work.js 与本地测试完成批改；算法课不再使用 worksheet 或网页作答。
-  - ALG-017 安排在 2026-11-15 10:00，延续每周日 70 分钟的算法保温节奏。
+  - ALG-017 已完成，原安排记录由批改证据取代。
   - “完成第一轮”仅表示已有实现和测试证据，不自动等同于长期掌握。
+  - ALG-017 已于 2026-12-10 完成批改；ALG-018 安排在 2026-12-13 10:00。
 

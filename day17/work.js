@@ -29,10 +29,29 @@ class TreeNode {
  *
  * 目标复杂度：时间 O(n)，递归栈空间 O(h)
  */
-function hasPathSum(root, targetSum) {
-  // TODO: 用 DFS 判断是否存在满足条件的根到叶路径
-  return undefined;
-}
+function hasPathSum(root, targetSum) { // 判断是否存在一条根到叶子、节点值之和等于 targetSum 的路径
+  if (root === null) { // 空树没有任何根到叶路径
+    return false; // 题目规定空树返回 false
+  } // 结束空树判断
+  function dfs(node, remaining) { // 从当前节点出发，判断能否用剩余目标和走到某个叶子
+    const nextRemaining = remaining - node.value; // 扣掉当前节点值，得到子树还需要凑齐的和
+    if (node.left === null && node.right === null) { // 左右都为空才是叶子，前缀和相等还不能算找到
+      return nextRemaining === 0; // 叶子上剩余和刚好为 0，说明整条路径和等于目标
+    } // 结束叶子判断
+
+    if (node.left !== null && dfs(node.left, nextRemaining)) { // 先搜左子树，找到就可以提前结束
+      return true; // 左子树已经存在一条满足条件的根到叶路径
+    } // 结束左子树搜索
+
+    if (node.right !== null && dfs(node.right, nextRemaining)) { // 左边没有答案时再搜右子树
+      return true; // 右子树存在满足条件的路径
+    } // 结束右子树搜索
+
+    return false; // 当前节点左右两边都走不到目标和，数值可能为负所以不能靠大小剪枝
+  } // 结束这一层递归
+
+  return dfs(root, targetSum); // 从根节点开始搜索，初始剩余和就是目标值
+} // 结束路径和存在性判断
 
 /**
  * 任务 2：列出所有根到叶路径
@@ -58,10 +77,33 @@ function hasPathSum(root, targetSum) {
  *
  * 目标复杂度：时间 O(n + output)，不计返回结果时额外空间 O(h)
  */
-function allRootToLeafPaths(root) {
-  // TODO: 维护当前 path；到达叶子时保存路径快照；离开节点前恢复 path
-  return undefined;
-}
+function allRootToLeafPaths(root) { // 按从左到右的 DFS 顺序列出所有根到叶路径
+  if (root === null) { // 空树没有路径
+    return []; // 题目规定空树返回空数组
+  } // 结束空树判断
+  const result = []; // 收集每条根到叶路径的独立快照
+  const path = []; // 所有分支共用这一条路径，离开节点时再撤销
+  function dfs(node) { // 把从根走到当前节点的路径继续延伸到叶子
+    path.push(node.value); // 选择当前节点，把它加进共享路径
+
+    if (node.left === null && node.right === null) { // 到达叶子，当前 path 已是一条完整根到叶路径
+      result.push([...path]); // 复制快照，后面的 push 和 pop 不能改掉已经保存的结果
+    } else { // 还不是叶子，继续向下分支
+      if (node.left !== null) { // 有左孩子就先走左边，保证结果从左到右
+        dfs(node.left); // 递归枚举左子树延伸出的所有根到叶路径
+      } // 结束左子树枚举
+
+      if (node.right !== null) { // 左边处理完再走右边
+        dfs(node.right); // 递归枚举右子树延伸出的所有根到叶路径
+      } // 结束右子树枚举
+    } // 结束叶子与非叶子的分支
+
+    path.pop(); // 撤销当前节点，让共享路径回到进入本节点之前
+  } // 结束当前节点的回溯
+
+  dfs(root); // 从根节点开始枚举
+  return result; // 返回全部互相独立的路径数组
+} // 结束所有根到叶路径枚举
 
 /**
  * 任务 3：列出所有目标路径和
@@ -81,10 +123,30 @@ function allRootToLeafPaths(root) {
  *
  * 目标复杂度：时间 O(n + output)，不计返回结果时额外空间 O(h)
  */
-function pathSum(root, targetSum) {
-  // TODO: 同时维护当前路径与路径和，使用“选择 -> 递归 -> 撤销选择”
-  return undefined;
-}
+function pathSum(root, targetSum) { // 列出所有节点值之和等于 targetSum 的根到叶路径
+  const result = []; // 存放每一条命中目标的路径快照
+  const path = []; // 共享当前路径，用回溯避免每一层都复制整条路径
+
+  function dfs(node, remaining) { // 从当前节点继续寻找剩余和为 remaining 的叶子路径
+    if (node === null) { // 空节点不能累加，也不是叶子
+      return; // 结束这一支搜索
+    } // 结束空节点判断
+
+    path.push(node.value); // 选择当前节点，加入共享路径
+    const nextRemaining = remaining - node.value; // 减去当前值，得到子节点还要凑的和
+
+    if (node.left === null && node.right === null && nextRemaining === 0) { // 必须同时是叶子，并且路径和刚好等于目标
+      result.push([...path]); // 保存独立副本，后续回溯不能污染这条答案
+    } // 结束命中判断
+
+    dfs(node.left, nextRemaining); // 先搜索左子树；节点值可能为负，不能因为剩余和变小就剪枝
+    dfs(node.right, nextRemaining); // 再搜索右子树，保持从左到右的顺序
+    path.pop(); // 撤销当前节点，供右侧或其他分支继续复用同一条 path
+  } // 结束当前层的选择、递归和撤销
+
+  dfs(root, targetSum); // 从根开始，剩余和初始就是目标值；空树会在入口直接返回
+  return result; // 没有命中时这个数组仍然是空的
+} // 结束目标路径和枚举
 
 /**
  * 任务 4：使用 DFS 寻找一条网格路径
@@ -109,10 +171,50 @@ function pathSum(root, targetSum) {
  *
  * 目标复杂度：时间 O(rows * columns)，空间 O(rows * columns)
  */
-function findPathInGrid(grid) {
-  // TODO: 用 visited 防止重复搜索，用 path 保存当前路线；失败返回时撤销路径选择
-  return undefined;
-}
+function findPathInGrid(grid) { // 用 DFS 找一条从左上角到右下角的可行路径，不要求最短
+  const rows = grid.length; // 读取网格行数
+  const columns = grid[0].length; // 读取网格列数，题目保证网格非空且是矩形
+
+  if (grid[0][0] === 1 || grid[rows - 1][columns - 1] === 1) { // 起点或终点是障碍时不可能有路径
+    return []; // 按题目要求直接返回空数组
+  } // 结束起终点阻挡判断
+
+  const visited = Array.from({ length: rows }, () => Array(columns).fill(false)); // 单独记录走过的格子，避免修改输入，也避免在环里来回走
+  const path = []; // 当前正在尝试的路线，成功时留在这里的就是答案
+  const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]; // 依次尝试下、上、右、左四个相邻方向
+
+  function dfs(row, column) { // 从当前格子继续搜索能否到达右下角
+    path.push([row, column]); // 选择当前格子，用新数组保存坐标，不改动 grid
+    visited[row][column] = true; // 标记这个格子已经进入过搜索
+
+    if (row === rows - 1 && column === columns - 1) { // 当前格子就是右下角
+      return true; // 当前 path 已是一条可行路径，沿递归逐层成功返回
+    } // 结束终点判断
+
+    for (const [rowStep, columnStep] of directions) { // 逐个尝试四个正交邻居
+      const nextRow = row + rowStep; // 计算邻居的行号
+      const nextColumn = column + columnStep; // 计算邻居的列号
+      const inside = nextRow >= 0 && nextRow < rows && nextColumn >= 0 && nextColumn < columns; // 邻居必须仍在网格内部
+
+      if (!inside || grid[nextRow][nextColumn] === 1 || visited[nextRow][nextColumn]) { // 越界、障碍或已搜索过的格子都不能走
+        continue; // 换下一个方向
+      } // 结束非法邻居判断
+
+      if (dfs(nextRow, nextColumn)) { // 沿这个邻居可以到达终点
+        return true; // 保留当前格子，不再从 path 里撤销
+      } // 结束这条成功分支
+    } // 结束四个方向的尝试
+
+    path.pop(); // 四个方向都到不了终点，撤销当前格子，回到上一个岔路
+    return false; // 从这里走不到终点；visited 继续保留，因为再次进入也不会产生新的可达区域
+  } // 结束当前格子的搜索
+
+  if (!dfs(0, 0)) { // 从左上角开始搜索
+    return []; // 整张网格都无法到达右下角
+  } // 结束失败判断
+
+  return path; // 返回找到的任意一条可行路径
+} // 结束网格寻路
 
 /**
  * 按层序数组创建二叉树，null 表示该位置没有节点。
