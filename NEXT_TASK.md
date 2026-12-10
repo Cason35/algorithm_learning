@@ -9,6 +9,7 @@ estimated_minutes: 70
 scheduled_at: "2026-11-15T10:00:00+08:00"
 skills: [dfs, recursion, path-tracking, backtracking, grid-search, complexity-analysis]
 roadmap_ref: README.md#35-天路线图
+entry_document_path: day17/class_schedule.md
 generated_from: [ALG-016, reviews/ALG-016.md]
 why_now: Day 16 BFS 的四个实现已通过 12/12 测试；接下来把 Day 15 的树递归扩展为携带路径状态的 DFS，并通过回溯练习为后续图搜索与组合问题打基础。
 deliverables:

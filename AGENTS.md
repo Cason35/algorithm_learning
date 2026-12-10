@@ -29,6 +29,7 @@
 - 不覆盖历史代码、测试或学习总结；更正通过新的提交和批改记录保留轨迹。
 - 网站只展示课程和当前任务安排，不编辑、提交或执行算法作业；学习者在本仓库完成 `dayN/work.js`，并在可信的本地环境运行测试。
 - 生成或更新 `NEXT_TASK.md` 时必须符合平台 `task-front-matter` v1：`subject_id` 固定为 `algorithm`，使用通用任务类型，时间写成带时区的字符串，并显式声明安全的 `review_target_path`。
+- `NEXT_TASK.md` 必须显式声明 `entry_document_path`，并指向当前 Day 的 `class_schedule.md`；网站用于看课与任务，不得把内部任务合同 `NEXT_TASK.md` 或本地代码文件当作学习入口。
 
 ## Git 与变更流程
 

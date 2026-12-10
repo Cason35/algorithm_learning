@@ -36,7 +36,7 @@ Day 17 聚焦“DFS 中沿当前路径携带状态并正确回退”，使用二
 - `reviews/ALG-016.md`：保存 Day 16 的 12/12 测试、额外边界检查、复杂度和分项批改，结论为 100/100、可以推进。
 - `day17/class_schedule.md`、`day17/work.js`：新增 DFS 路径状态、快照、回溯和网格可达路径课程，以及四题 12 个测试的 TODO 作业。
 - `package.json`：新增 `npm run day17`。
-- `NEXT_TASK.md`：唯一正式任务推进为 ALG-017，安排在 2026-11-15 10:00（Asia/Shanghai）。
+- `NEXT_TASK.md`：唯一正式任务推进为 ALG-017，安排在 2026-11-15 10:00（Asia/Shanghai），并显式把 `day17/class_schedule.md` 声明为网站学习入口。
 - `PROGRESS.md`、`learning-state.yml`：ALG-016 结项，路线推进至 Day 17，并安排 2026-11-29 的 BFS 间隔复习。
 
 ## 学习流程与数据影响
@@ -50,7 +50,7 @@ Day 17 聚焦“DFS 中沿当前路径携带状态并正确回退”，使用二
 - [x] `npm run day16`：12/12 通过；额外单行/单列网格、终点阻塞、右斜树和输入不变性检查通过。
 - [x] `npm run day17`：新作业 TODO 基线按预期为 0/12；只在内存中注入参考实现后为 12/12，确认测试题面可解且运行器正确。
 - [x] `python scripts/validate-study-repositories.py --study-home D:\mine\study\my-plan`：五个学习仓清单与当前任务全部通过，algorithm 命中 ALG-017。
-- [x] 平台注册表实测：算法能力不含 `answer.inline` / `code.edit`，ALG-017 的任务入口解析为 `day17/class_schedule.md`（lesson）。
+- [x] 平台注册表实测：算法能力不含 `answer.inline` / `code.edit`，ALG-017 的显式任务入口解析为 `day17/class_schedule.md`（lesson），不回退到 `NEXT_TASK.md`。
 - [x] `python -m pytest tests\backend\test_registry.py tests\contracts\test_contract_examples.py -q`：49 passed、1 skipped；跳过项是当前 Windows 权限不支持符号链接。
 - [x] 状态一致性：README、NEXT_TASK、PROGRESS、learning-state 均指向 Day 17 / ALG-017，且不再注册 worksheet 或网页作答能力。
 - [x] `git diff --check` 通过。
