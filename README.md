@@ -86,6 +86,7 @@ npm run day15
 npm run day16
 npm run day17
 npm run day18
+npm run day19
 ```
 
 或者直接：
@@ -109,6 +110,7 @@ node day15/work.js
 node day16/work.js
 node day17/work.js
 node day18/work.js
+node day19/work.js
 ```
 
 第一次运行通常会失败，因为函数里留了 TODO。你完成实现后再运行，全部通过后告诉我：

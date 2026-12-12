@@ -21,7 +21,8 @@
     "day15": "node day15/work.js",
     "day16": "node day16/work.js",
     "day17": "node day17/work.js",
-    "day18": "node day18/work.js"
+    "day18": "node day18/work.js",
+    "day19": "node day19/work.js"
   },
   "engines": {
     "node": ">=18"
