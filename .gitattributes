@@ -2,3 +2,7 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.json text eol=lf
+
+# Retain the exact bytes bound to the Day 19 review.
+day19/class_schedule.md -text !eol whitespace=cr-at-eol
+day19/work.js -text whitespace=cr-at-eol

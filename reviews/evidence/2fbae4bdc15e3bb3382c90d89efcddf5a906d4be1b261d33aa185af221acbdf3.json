@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "study_id": "algorithm",
+  "task_id": "ALG-019",
+  "review_id": "review-alg-019-r001",
+  "review_sha256": "7bb8ac9ae51331d5628dd0fb46a09a72da729b9cb310b8effc369f5e5620fe26",
+  "revision": 1,
+  "source": {
+    "kind": "local",
+    "document_id": "algorithm-day19-heap",
+    "document_sha256": "d511b4077d6190ba51ac13cb887f33b30d7aef4c2f1e937376c9e0d72952d62b",
+    "code_path": "day19/work.js",
+    "code_sha256": "19ae0e34a8c81301a505b236fc97cdd1a10b168c5a1a91a38ab856445e9b8e9e"
+  },
+  "items": [
+    {
+      "id": "ALG-019:isMinHeap",
+      "skill_id": "min_heap_validation",
+      "title": "父子堆序检查",
+      "kind": "code",
+      "item": "isMinHeap",
+      "result": "correct",
+      "group": "ALG-019:isMinHeap",
+      "observed_at": null,
+      "prompt": "unknown",
+      "unseen": false,
+      "limits": [
+        "本地代码和测试能证明本次实现行为，独立完成过程与间隔迁移未评估。"
+      ],
+      "explanation": "逐边检查，冻结输入和 3280 个小数组对照通过，线性时间常数空间。",
+      "cause": null,
+      "action": null,
+      "origin_id": null,
+      "retest_id": null,
+      "due": null,
+      "embedded_task_id": null,
+      "position": null,
+      "question_number": null,
+      "target_ms": null,
+      "audio_reviewed": false
+    },
+    {
+      "id": "ALG-019:pushMin",
+      "skill_id": "heap_adjustment",
+      "title": "小顶堆迭代调整",
+      "kind": "code",
+      "item": "pushMin",
+      "result": "correct",
+      "group": "ALG-019:heap-ops",
+      "observed_at": null,
+      "prompt": "unknown",
+      "unseen": false,
+      "limits": [
+        "本地代码和测试能证明本次实现行为，独立完成过程与间隔迁移未评估。"
+      ],
+      "explanation": "原地上浮，父节点相等可停，交错操作及跨层插入均通过。",
+      "cause": null,
+      "action": null,
+      "origin_id": null,
+      "retest_id": null,
+      "due": null,
+      "embedded_task_id": null,
+      "position": null,
+      "question_number": null,
+      "target_ms": null,
+      "audio_reviewed": false
+    },
+    {
+      "id": "ALG-019:popMin",
+      "skill_id": "heap_adjustment",
+      "title": "小顶堆迭代调整",
+      "kind": "code",
+      "item": "popMin",
+      "result": "correct",
+      "group": "ALG-019:heap-ops",
+      "observed_at": null,
+      "prompt": "unknown",
+      "unseen": false,
+      "limits": [
+        "本地代码和测试能证明本次实现行为，独立完成过程与间隔迁移未评估。"
+      ],
+      "explanation": "原地选择较小孩子并下沉，空堆、单元素、零值和单侧孩子通过。",
+      "cause": null,
+      "action": null,
+      "origin_id": null,
+      "retest_id": null,
+      "due": null,
+      "embedded_task_id": null,
+      "position": null,
+      "question_number": null,
+      "target_ms": null,
+      "audio_reviewed": false
+    },
+    {
+      "id": "ALG-019:findKthLargest",
+      "skill_id": "heap_top_k",
+      "title": "固定容量候选与第 k 大",
+      "kind": "code",
+      "item": "findKthLargest",
+      "result": "correct",
+      "group": "ALG-019:findKthLargest",
+      "observed_at": null,
+      "prompt": "unknown",
+      "unseen": false,
+      "limits": [
+        "本地代码和测试能证明本次实现行为，独立完成过程与间隔迁移未评估。"
+      ],
+      "explanation": "候选最多 k 个，保留重复排名，不修改输入。21324 个枚举排名及长序列均通过。",
+      "cause": null,
+      "action": "在第 21 天用新的候选数据复测堆顶门槛、相等值和空间上界。",
+      "origin_id": null,
+      "retest_id": "ALG-019-T7",
+      "due": "2026-12-23",
+      "embedded_task_id": null,
+      "position": null,
+      "question_number": null,
+      "target_ms": null,
+      "audio_reviewed": false
+    }
+  ]
+}

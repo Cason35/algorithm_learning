@@ -1,15 +1,15 @@
 schema_version: 1
-updated_at: "2026-12-12T17:05:00+08:00"
+updated_at: "2026-12-16T17:21:19+08:00"
 phase: first_pass
-current_task_id: ALG-019
-candidate_task_id: ALG-020
-last_completed_task_id: ALG-018
-last_review_id: review-alg-018-20261212
+current_task_id: ALG-020
+candidate_task_id: ALG-021
+last_completed_task_id: ALG-019
+last_review_id: review-alg-019-r001
 weekly_budget_minutes: 90
 roadmap_position:
-  completed_through: day18
-  current: day19-heap
-  next: day20-trie
+  completed_through: day19
+  current: day20-trie
+  next: day21-weekly-review-3
 mastery:
   day01_to_day15:
     value: practiced
@@ -24,17 +24,30 @@ mastery:
     value: practiced
     evidence: reviews/ALG-018.md 记录 day18/work.js 原测试 12/12 和 6 组补测通过。另测极深右链时两个递归函数触发栈溢出。
   heap:
+    value: practiced
+    evidence: reviews/ALG-019.md 记录四个函数全部完成，原测试 16/16，额外遍历 3280 个数组以及 21324 个有效排名，交错操作和长序列通过。
+  trie:
     value: not_yet_demonstrated
-    evidence: day19/work.js 尚为四个 TODO，无个人实现证据
+    evidence: day20/work.js 仅提供四个待实现函数与本地测试，尚无个人作答。
 weaknesses:
   - day18/work.js 第 68、94 行在 20000 节点右链上递归栈溢出，见 reviews/ALG-018.md。Day 21 复测显式栈处理深树。
 reviews_due:
   - topic: BFS 层序遍历与无权网格最短路
     due_at: 2026-11-29
+  - id: ALG-018-DEEP
+    skill: binary_search_tree
+    topic: 超深树的迭代处理
+    due_at: "2026-12-23T20:00:00+08:00"
+    reason: reviews/ALG-018.md 的两个递归函数在 20000 个节点右链上触发栈溢出，安排在第 21 天用显式栈复测。
+  - id: ALG-019-T7
+    skill: heap_top_k
+    topic: 堆顶门槛、相等值与候选空间
+    due_at: "2026-12-23T20:00:00+08:00"
+    reason: reviews/ALG-019.md 本地代码首次通过。第 21 天用新数据复测固定容量候选与重复排名。
 coverage:
-  completed: [complexity-hash, array-string, two-pointers-sliding-window-prefix-sum, stack-queue-linked-list-binary-search-sort-recursion, tree-basics, bfs, dfs, bst]
-  current: [heap]
-  upcoming: [trie, graph, backtracking, greedy, dynamic-programming]
+  completed: [complexity-hash, array-string, two-pointers-sliding-window-prefix-sum, stack-queue-linked-list-binary-search-sort-recursion, tree-basics, bfs, dfs, bst, heap]
+  current: [trie]
+  upcoming: [weekly-review-3, graph, backtracking, greedy, dynamic-programming]
 notes:
   - ALG-016 已于 2026-11-11 依据 work.js 与本地测试完成批改；算法课不再使用 worksheet 或网页作答。
   - ALG-017 已完成，原安排记录由批改证据取代。
@@ -43,3 +56,5 @@ notes:
   - ALG-018 已于 2026-12-12 提前完成批改。ALG-019 沿用 2026-12-13 10:00（Asia/Shanghai）时段，预计 70 分钟。
   - Day 19 课程回顾层序下标，不计为 BFS 间隔复测。ALG-018 也尚无间隔复测或独立讲解复杂度的证据。
 
+  - 2026-12-16 完成 ALG-019 批改，测试前后的本地作业原始哈希一致。未确认独立口述、用时或延迟迁移。
+  - ALG-020 为唯一正式任务，建议 2026-12-20 10:00（Asia/Shanghai）开始，预计 90 分钟。候选 ALG-021 合并树、堆和前缀树复盘。较早的 BFS 复习日期保留，未提前销项。
